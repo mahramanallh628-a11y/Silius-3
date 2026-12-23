@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دفتر العملاء</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دفتر العملاء">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f2f2;--card:#fff;--ink:#111;--mute:#777;--line:#dcdcdc;--solid:#111;--onsolid:#fff;--green:#1a8f4a;--red:#d12f2f;--onc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1e1e1e;--ink:#f2f2f2;--mute:#9a9a9a;--line:#333;--solid:#f2f2f2;--onsolid:#111;--green:#4cd07d;--red:#ff6b6b;--onc:#111}}
+:root[data-theme="dark"]{--bg:#121212;--card:#1e1e1e;--ink:#f2f2f2;--mute:#9a9a9a;--line:#333;--solid:#f2f2f2;--onsolid:#111;--green:#4cd07d;--red:#ff6b6b;--onc:#111}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:12px 16px 40px}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.grp{display:flex;gap:10px}
+h1{font-size:24px;margin:0 0 14px;font-weight:800}
+h2{font-size:20px;margin:0;font-weight:800}
+.ib{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:22px;height:22px}
+.badge{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--solid);color:var(--onsolid);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sum div{background:var(--solid);color:var(--onsolid);border-radius:16px;padding:14px 16px}
+.sum span{font-size:13px;opacity:.7}
+.sum b{display:block;font-size:26px;font-weight:800;line-height:1.2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 5px}
+.f+.f{margin-top:14px}
+input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px}
+input:focus,button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.btn{width:100%;margin-top:16px;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;padding:14px;background:var(--solid);color:var(--onsolid);cursor:pointer}
+.msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--mute);text-align:center}
+.panel{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.panel[hidden]{display:none}
+.panel .in{max-width:560px;margin:0 auto}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.item{padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.nm{font-weight:800;margin-bottom:4px}
+.ln{font-size:16px;word-break:break-word}
+.ln b{color:var(--mute);font-weight:500}
+.del{margin-top:10px;font:inherit;font-size:14px;font-weight:700;border:0;border-radius:10px;padding:7px 16px;background:var(--red);color:var(--onc);cursor:pointer}
+.ask{margin-top:10px;font-weight:700}
+.bs{display:flex;gap:10px;margin-top:8px}
+.ask button{flex:1;font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px;color:var(--onc);cursor:pointer}
+.yes{background:var(--green)}.no{background:var(--red)}
+.empty{color:var(--mute);text-align:center;padding:24px 0}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;border-top:2px solid var(--ink);padding-top:14px;margin-top:6px}
+.disp{direction:ltr;text-align:left;background:var(--solid);color:var(--onsolid);border-radius:16px;padding:14px 18px;min-height:96px}
+.disp small{display:block;opacity:.6;min-height:22px;font-size:15px}
+.disp b{display:block;font-size:40px;font-weight:800;overflow-x:auto;white-space:nowrap}
+.keys{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.keys button{font:inherit;font-size:22px;font-weight:700;border:1px solid var(--line);border-radius:14px;padding:16px 0;background:var(--card);color:var(--ink);cursor:pointer}
+.keys .op{background:var(--bg)}
+.keys .eq{background:var(--solid);color:var(--onsolid)}
+.addrow{display:flex;gap:10px}
+.addrow input{flex:1}
+.ad{font:inherit;font-weight:800;border:0;border-radius:12px;padding:0 20px;color:var(--onc);cursor:pointer}
+.cr{display:flex;justify-content:space-between;font-weight:700;margin-top:12px}
+.track{height:14px;border-radius:7px;background:var(--bg);margin-top:5px;overflow:hidden}
+.fill{height:100%;border-radius:7px;width:0;transition:width .3s}
+.g{color:var(--green)}.r{color:var(--red)}
+.net{display:flex;justify-content:space-between;font-weight:800;font-size:20px;border-top:2px solid var(--ink);padding-top:12px;margin-top:16px}
+.ci{padding:12px 0;border-bottom:1px solid var(--line)}
+.ci:last-child{border-bottom:0}
+.ci .t{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ci .del{margin-top:0}
+.mh{font-weight:800;font-size:15px;color:var(--mute);margin:18px 0 2px}
+.mh:first-child{margin-top:0}
+.dt{font-size:14px;color:var(--mute);margin-top:2px}
+.mrow{display:flex;justify-content:space-between;gap:8px;padding:6px 0 10px;font-weight:700;border-bottom:1px solid var(--line)}
+.tl{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.tl h1{margin:0}
+.hq{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:0}
+.credit{text-align:center;color:var(--mute);font-size:14px;margin-top:28px}
+.hl{padding:12px 0;border-bottom:1px solid var(--line)}
+.hl:last-child{border-bottom:0}
+.hl b{display:block}
+.hl span{color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<div class="bar">
+  <div class="grp">
+    <button class="ib" id="open" aria-label="المعاملات المحفوظة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>
+      <span class="badge" id="count">0</span>
+    </button>
+    <button class="ib" id="openC" aria-label="مقارنة الأرباح والخسائر">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-4M13 16V8M18 16v-6"/></svg>
+    </button>
+    <button class="ib" id="openR" aria-label="تقرير المقارنة بالتاريخ">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h3"/></svg>
+    </button>
+  </div>
+  <button class="ib" id="openK" aria-label="آلة حاسبة">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg>
+  </button>
+</div>
+<div class="tl"><h1>دفتر العملاء</h1><button class="hq" id="openH" aria-label="شرح التطبيق">؟</button></div>
+
+<section class="sum" aria-live="polite">
+  <div><span>عملاء اليوم</span><b id="sc">0</b></div>
+  <div><span>تكلفة اليوم</span><b id="st">0</b></div>
+</section>
+
+<section class="card">
+  <div class="f"><label for="order">الطلب</label><input id="order" placeholder="اكتب الطلب" autocomplete="off"></div>
+  <div class="f"><label for="cost">التكلفة</label><input id="cost" type="number" inputmode="decimal" min="0" placeholder="اكتب الرقم"></div>
+  <button class="btn" id="save">حفظ</button>
+  <div class="msg" id="msg"></div>
+</section>
+<div class="credit">من ابتكار محمد امان الله</div>
+</main>
+
+<section class="panel" id="pList" hidden aria-label="المعاملات المحفوظة"><div class="in">
+  <div class="ph"><h2>المعاملات المحفوظة</h2><button class="ib" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="card" style="margin-top:0">
+    <div id="list"></div>
+    <div class="tot" id="tot" hidden><span>إجمالي كل المعاملات</span><span id="tv">0</span></div>
+  </div>
+</div></section>
+
+<section class="panel" id="pCalc" hidden aria-label="آلة حاسبة"><div class="in">
+  <div class="ph"><h2>آلة حاسبة</h2><button class="ib" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="disp"><small id="expr"></small><b id="scr">0</b></div>
+  <div class="keys" id="keys">
+    <button class="op" data-k="C">C</button><button class="op" data-k="B">⌫</button><button class="op" data-k="%">%</button><button class="op" data-k="/">÷</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="*">×</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="-">−</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+">+</button>
+    <button data-k="0">0</button><button data-k=".">.</button><button class="eq" data-k="=" style="grid-column:span 2">=</button>
+  </div>
+  <button class="btn" id="useCalc">استخدم الناتج في خانة التكلفة</button>
+</div></section>
+
+<section class="panel" id="pCmp" hidden aria-label="مقارنة الأرباح والخسائر"><div class="in">
+  <div class="ph"><h2>الأرباح والخسائر</h2><button class="ib" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="card" style="margin-top:0">
+    <div class="f"><label for="inP">إضافة ربح</label><div class="addrow"><input id="inP" type="number" inputmode="decimal" min="0" placeholder="كم الربح"><button class="ad" style="background:var(--green)" id="adP">إضافة</button></div></div>
+    <div class="f"><label for="inL">إضافة خسارة</label><div class="addrow"><input id="inL" type="number" inputmode="decimal" min="0" placeholder="كم الخسارة"><button class="ad" style="background:var(--red)" id="adL">إضافة</button></div></div>
+  </div>
+  <div class="card">
+    <div class="cr" style="margin-top:0"><span class="g">إجمالي الأرباح</span><span class="g" id="pv">0</span></div>
+    <div class="track"><div class="fill" id="pb" style="background:var(--green)"></div></div>
+    <div class="cr"><span class="r">إجمالي الخسائر</span><span class="r" id="lv">0</span></div>
+    <div class="track"><div class="fill" id="lb" style="background:var(--red)"></div></div>
+    <div class="net"><span>الصافي</span><span id="nv">0</span></div>
+    <div class="msg" id="cnt" style="margin-top:8px"></div>
+  </div>
+  <div class="card"><div id="clist"></div></div>
+</div></section>
+
+<section class="panel" id="pHelp" hidden aria-label="شرح التطبيق"><div class="in">
+  <div class="ph"><h2>شرح التطبيق</h2><button class="ib" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="card" style="margin-top:0">
+    <div class="hl"><b>تسجيل عميل</b><span>اكتب الطلب والتكلفة ثم اضغط حفظ. يتسجل باسم العميل 1 ثم العميل 2 وهكذا، وكل يوم يبدأ العد من جديد.</span></div>
+    <div class="hl"><b>أرقام الواجهة</b><span>عملاء اليوم وتكلفة اليوم يرجعون صفر كل يوم. معاملاتك القديمة ما تضيع، تبقى كلها في السجل.</span></div>
+    <div class="hl"><b>زر الدفتر (السجل)</b><span>يعرض كل المعاملات من أول يوم، مفصولة بالشهر وتحت كل معاملة تاريخها. ومنه تقدر تحذف معاملة بعد التأكيد.</span></div>
+    <div class="hl"><b>زر الرسم البياني</b><span>أضف مبلغ الربح ومبلغ الخسارة فقط، ويقارن لك بينهم ويطلع الصافي.</span></div>
+    <div class="hl"><b>زر التقويم</b><span>تقرير المقارنة مع تاريخ اليوم، وتفصيل الأرباح والخسائر لكل شهر.</span></div>
+    <div class="hl"><b>زر الحاسبة</b><span>آلة حاسبة، وتقدر تنقل الناتج مباشرة لخانة التكلفة.</span></div>
+    <div class="hl"><b>مكان البيانات</b><span>كل بياناتك محفوظة داخل جوالك فقط. لا تمسح بيانات المتصفح لأنها تنمسح معاها.</span></div>
+  </div>
+  <div class="credit">من ابتكار محمد امان الله</div>
+</div></section>
+
+<section class="panel" id="pRep" hidden aria-label="تقرير المقارنة"><div class="in">
+  <div class="ph"><h2>تقرير المقارنة</h2><button class="ib" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sum" style="grid-template-columns:1fr"><div><span>تاريخ اليوم</span><b id="today" style="font-size:24px">-</b></div></div>
+  <div class="card">
+    <div class="cr" style="margin-top:0"><span class="g">إجمالي الأرباح</span><span class="g" id="rpv">0</span></div>
+    <div class="track"><div class="fill" id="rpb" style="background:var(--green)"></div></div>
+    <div class="cr"><span class="r">إجمالي الخسائر</span><span class="r" id="rlv">0</span></div>
+    <div class="track"><div class="fill" id="rlb" style="background:var(--red)"></div></div>
+    <div class="net"><span>الصافي</span><span id="rnv">0</span></div>
+    <div class="msg" id="rcnt" style="margin-top:8px"></div>
+  </div>
+  <div class="card"><div id="rmon"></div></div>
+</div></section>
+
+<script>
+const KEY='customers-ledger-v1',PK='profit-loss-v1';
+let items=[],pl=[];
+try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
+try{pl=JSON.parse(localStorage.getItem(PK)||'[]')}catch(e){pl=[]}
+items.forEach((i,k)=>{if(!i.id)i.id=i.ts||('l'+k)});
+const $=id=>document.getElementById(id);
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-US');
+const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const dstr=ts=>{const d=new Date(ts);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()};
+const mkey=ts=>{const d=new Date(ts);return d.getFullYear()*12+d.getMonth()};
+const mname=k=>k==='x'?'بدون تاريخ':MON[k%12]+' '+Math.floor(k/12);
+const isToday=ts=>dstr(ts)===dstr(Date.now());
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}};
+const persistPL=()=>{try{localStorage.setItem(PK,JSON.stringify(pl))}catch(e){}};
+let confirmN=null,confirmPL=null;
+
+function render(){
+  const total=items.reduce((a,i)=>a+i.c,0);
+  const td=items.filter(i=>i.ts&&isToday(i.ts));
+  $('count').textContent=items.length;$('sc').textContent=td.length;
+  $('st').textContent=fmt(td.reduce((a,i)=>a+i.c,0));$('tv').textContent=fmt(total);
+  $('tot').hidden=!items.length;
+  const box=$('list');box.innerHTML='';
+  if(!items.length){box.innerHTML='<div class="empty">ما فيه معاملات محفوظة بعد.</div>';return}
+  let lastK;
+  items.slice().reverse().forEach(i=>{
+    const k=i.ts?mkey(i.ts):'x';
+    if(k!==lastK){lastK=k;const h=document.createElement('div');h.className='mh';h.textContent=mname(k);box.append(h)}
+    const d=document.createElement('div');d.className='item';
+    const n=document.createElement('div');n.className='nm';n.textContent='العميل '+i.n;
+    const o=document.createElement('div');o.className='ln';
+    const ob=document.createElement('b');ob.textContent='الطلب: ';o.append(ob,document.createTextNode(i.o));
+    const p=document.createElement('div');p.className='ln';
+    const pb=document.createElement('b');pb.textContent='السعر: ';p.append(pb,document.createTextNode(fmt(i.c)));
+    d.append(n,o,p);
+    if(i.ts){const dt=document.createElement('div');dt.className='dt';dt.textContent='التاريخ: '+dstr(i.ts);d.append(dt)}
+    if(confirmN===i.id){
+      const a=document.createElement('div');a.className='ask';
+      a.append(document.createTextNode('هل انت متأكد من الحذف؟'));
+      const bs=document.createElement('div');bs.className='bs';
+      const y=document.createElement('button');y.className='yes';y.textContent='تأكيد';
+      y.onclick=()=>{items=items.filter(k=>k.id!==i.id);confirmN=null;persist();render()};
+      const no=document.createElement('button');no.className='no';no.textContent='إلغاء';
+      no.onclick=()=>{confirmN=null;render()};
+      bs.append(y,no);a.append(bs);d.append(a);
+    }else{
+      const x=document.createElement('button');x.className='del';x.textContent='حذف';
+      x.onclick=()=>{confirmN=i.id;render()};
+      d.append(x);
+    }
+    box.append(d);
+  });
+}
+
+$('save').onclick=()=>{
+  const o=$('order').value.trim(),raw=$('cost').value;
+  if(!o||raw===''||isNaN(parseFloat(raw))){$('msg').textContent='اكتب الطلب والتكلفة أولاً';return}
+  const td=items.filter(i=>i.ts&&isToday(i.ts));
+  const n=td.length?Math.max(...td.map(i=>i.n))+1:1;
+  const ts=Date.now();
+  items.push({id:ts,n,o,c:parseFloat(raw),ts});persist();
+  $('order').value='';$('cost').value='';
+  $('msg').textContent='تم الحفظ باسم العميل '+n;
+  render();$('order').focus();
+};
+
+const show=id=>{$(id).hidden=false};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{confirmN=null;confirmPL=null;b.closest('.panel').hidden=true;render()});
+$('open').onclick=()=>{confirmN=null;render();show('pList')};
+$('openK').onclick=()=>show('pCalc');
+$('openH').onclick=()=>show('pHelp');
+$('openR').onclick=()=>{renderRep();show('pRep')};
+$('openC').onclick=()=>{confirmPL=null;renderPL();show('pCmp')};
+
+let cur='0',prev=null,op=null,fresh=false;
+const sym={'+':'+','-':'−','*':'×','/':'÷'};
+function calc(a,o,b){return o==='+'?a+b:o==='-'?a-b:o==='*'?a*b:b===0?NaN:a/b}
+const out=x=>isNaN(x)?'خطأ':String(Math.round(x*1e8)/1e8);
+function paint(){$('scr').textContent=cur;$('expr').textContent=prev!==null&&op?fmt(prev)+' '+sym[op]:''}
+$('keys').onclick=e=>{
+  const k=e.target.dataset.k;if(!k)return;
+  if(cur==='خطأ'&&k!=='C')return;
+  if(/\d/.test(k)){cur=(fresh||cur==='0')?k:cur+k;fresh=false}
+  else if(k==='.'){if(fresh){cur='0.';fresh=false}else if(!cur.includes('.'))cur+='.'}
+  else if(k==='C'){cur='0';prev=null;op=null;fresh=false}
+  else if(k==='B'){cur=cur.length>1?cur.slice(0,-1):'0'}
+  else if(k==='%'){cur=out(parseFloat(cur)/100)}
+  else if(k==='='){if(op!==null&&prev!==null){cur=out(calc(prev,op,parseFloat(cur)));prev=null;op=null;fresh=true}}
+  else{
+    if(op!==null&&prev!==null&&!fresh){cur=out(calc(prev,op,parseFloat(cur)))}
+    if(cur==='خطأ'){prev=null;op=null}else{prev=parseFloat(cur);op=k;fresh=true}
+  }
+  paint();
+};
+$('useCalc').onclick=()=>{
+  const v=parseFloat(cur);
+  if(!isNaN(v)){$('cost').value=v;$('pCalc').hidden=true}
+};
+
+function addPL(t){
+  const inp=$(t==='p'?'inP':'inL'),v=parseFloat(inp.value);
+  if(isNaN(v)||v<=0){inp.focus();return}
+  pl.push({id:Date.now()+Math.random(),t,v,ts:Date.now()});persistPL();inp.value='';renderPL();
+}
+$('adP').onclick=()=>addPL('p');$('adL').onclick=()=>addPL('l');
+function renderPL(){
+  const P=pl.filter(e=>e.t==='p').reduce((a,e)=>a+e.v,0),L=pl.filter(e=>e.t==='l').reduce((a,e)=>a+e.v,0);
+  const m=Math.max(P,L,1);
+  $('pv').textContent=fmt(P);$('lv').textContent=fmt(L);
+  $('pb').style.width=(P/m*100)+'%';$('lb').style.width=(L/m*100)+'%';
+  const N=P-L,nv=$('nv');nv.textContent=(N<0?'-':'')+fmt(Math.abs(N));nv.className=N>0?'g':N<0?'r':'';
+  $('cnt').textContent=!pl.length?'أضف ربحاً أو خسارة لتبدأ المقارنة':N>0?'الأرباح أكبر من الخسائر بمقدار '+fmt(N):N<0?'الخسائر أكبر من الأرباح بمقدار '+fmt(-N):'الأرباح تساوي الخسائر';
+  const box=$('clist');box.innerHTML='';
+  if(!pl.length){box.innerHTML='<div class="empty">ما أضفت شيء بعد.</div>';return}
+  pl.slice().reverse().forEach(e=>{
+    const d=document.createElement('div');d.className='ci';
+    const t=document.createElement('div');t.className='t';
+    const n=document.createElement('b');n.className=e.t==='p'?'g':'r';n.textContent=(e.t==='p'?'ربح ':'خسارة ')+fmt(e.v);
+    const lf=document.createElement('div');lf.append(n);
+    if(e.ts){const s2=document.createElement('div');s2.className='dt';s2.textContent=dstr(e.ts);lf.append(s2)}
+    t.append(lf);
+    if(confirmPL===e.id){
+      d.append(t);
+      const q=document.createElement('div');q.className='ask';q.textContent='هل انت متأكد من الحذف؟';
+      const bs=document.createElement('div');bs.className='bs';
+      const y=document.createElement('button');y.className='yes';y.textContent='تأكيد';
+      y.onclick=()=>{pl=pl.filter(k=>k.id!==e.id);confirmPL=null;persistPL();renderPL()};
+      const no=document.createElement('button');no.className='no';no.textContent='إلغاء';
+      no.onclick=()=>{confirmPL=null;renderPL()};
+      bs.append(y,no);q.append(bs);d.append(q);
+    }else{
+      const x=document.createElement('button');x.className='del';x.textContent='حذف';
+      x.onclick=()=>{confirmPL=e.id;renderPL()};
+      t.append(x);d.append(t);
+    }
+    box.append(d);
+  });
+}
+function renderRep(){
+  $('today').textContent=dstr(Date.now());
+  const P=pl.filter(e=>e.t==='p').reduce((a,e)=>a+e.v,0),L=pl.filter(e=>e.t==='l').reduce((a,e)=>a+e.v,0),m=Math.max(P,L,1);
+  $('rpv').textContent=fmt(P);$('rlv').textContent=fmt(L);
+  $('rpb').style.width=(P/m*100)+'%';$('rlb').style.width=(L/m*100)+'%';
+  const N=P-L,nv=$('rnv');nv.textContent=(N<0?'-':'')+fmt(Math.abs(N));nv.className=N>0?'g':N<0?'r':'';
+  $('rcnt').textContent=!pl.length?'ما أضفت أرباح أو خسائر بعد':N>0?'الأرباح أكبر من الخسائر بمقدار '+fmt(N):N<0?'الخسائر أكبر من الأرباح بمقدار '+fmt(-N):'الأرباح تساوي الخسائر';
+  const g={};
+  pl.forEach(e=>{const k=e.ts?mkey(e.ts):'x';(g[k]=g[k]||{p:0,l:0})[e.t]+=e.v});
+  const keys=Object.keys(g).sort((a,b)=>a==='x'?1:b==='x'?-1:b-a);
+  const box=$('rmon');box.innerHTML='';
+  if(!keys.length){box.innerHTML='<div class="empty">ما فيه بيانات للشهور بعد.</div>';return}
+  keys.forEach(k=>{
+    const h=document.createElement('div');h.className='mh';h.textContent=mname(k==='x'?k:+k);
+    const r=document.createElement('div');r.className='mrow';
+    const a=document.createElement('span');a.className='g';a.textContent='ربح '+fmt(g[k].p);
+    const b=document.createElement('span');b.className='r';b.textContent='خسارة '+fmt(g[k].l);
+    const n=g[k].p-g[k].l;
+    const c=document.createElement('span');c.className=n>0?'g':n<0?'r':'';c.textContent='الصافي '+(n<0?'-':'')+fmt(Math.abs(n));
+    r.append(a,b,c);box.append(h,r);
+  });
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+render();paint();renderPL();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
